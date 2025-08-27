@@ -1,0 +1,18 @@
+{
+  "name": "akhilesh",
+  "assessment": "PHQ-9",
+  "scores": [
+    3,
+    0,
+    3,
+    0,
+    3,
+    0,
+    3,
+    0,
+    1
+  ],
+  "total_score": 13,
+  "results": "\n\ud83d\udccb PHQ-9 Assessment Results for akhilesh\n==================================================\nQuestion 1: 3/3\nQuestion 2: 0/3\nQuestion 3: 3/3\nQuestion 4: 0/3\nQuestion 5: 3/3\nQuestion 6: 0/3\nQuestion 7: 3/3\nQuestion 8: 0/3\nQuestion 9: 1/3\n\nTotal Score: 13/27\nInterpretation: Moderate depression\nRecommendation: Seek professional help",
+  "timestamp": "2024"
+}

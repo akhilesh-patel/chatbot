@@ -1,0 +1,21 @@
+# Mental Health Assessment Chatbot
+# No external dependencies required - uses only Python standard library
+
+# Python version requirement
+# python>=3.7
+
+# Optional: For enhanced functionality (future versions)
+# openai>=1.0.0  # For LLM integration
+# transformers>=4.0.0  # For advanced NLP
+# torch>=1.0.0  # For ML models
+# scikit-learn>=1.0.0  # For ML classification
+# pandas>=1.0.0  # For data handling
+# numpy>=1.0.0  # For numerical operations
+
+# Current version uses only standard library modules:
+# - re (regular expressions)
+# - json (data serialization)
+# - random (randomization)
+# - typing (type hints)
+# - datetime (timestamps)
+# - dataclasses (data structures)

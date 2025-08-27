@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Chat Test</title>
+</head>
+<body>
+    <h1>Debug Chat Test</h1>
+    <div id="messages"></div>
+    <input type="text" id="messageInput" placeholder="Type message...">
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="checkStatus()">Check Status</button>
+    
+    <script>
+        async function sendMessage() {
+            const message = document.getElementById('messageInput').value;
+            const messagesDiv = document.getElementById('messages');
+            
+            // Add user message
+            messagesDiv.innerHTML += `<p><strong>User:</strong> ${message}</p>`;
+            
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+                
+                const data = await response.json();
+                console.log('Response:', data);
+                
+                // Add bot message
+                messagesDiv.innerHTML += `<p><strong>Bot:</strong> ${data.message}</p>`;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                messagesDiv.innerHTML += `<p><strong>Error:</strong> ${error.message}</p>`;
+            }
+            
+            document.getElementById('messageInput').value = '';
+        }
+        
+        async function checkStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                console.log('Status:', data);
+                document.getElementById('messages').innerHTML += `<p><strong>Status:</strong> ${JSON.stringify(data)}</p>`;
+            } catch (error) {
+                console.error('Status Error:', error);
+            }
+        }
+        
+        // Allow Enter key to send message
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
